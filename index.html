@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ============ 站点标题（浏览器标签页）=========== -->
+  <title>Meiqing Xu | Mathematics</title>
+  <meta name="description" content="Personal academic homepage of Meiqing Xu, School of Mathematical Sciences, Fudan University." />
+
+  <!-- 字体（自托管镜像，失败时回退系统字体） -->
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+
+  <!-- MathJax：页面里需要排数学公式时启用；不需要可整段删除 -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="https://fastly.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    /* ============ 基础与排版 ============ */
+    :root {
+      --text: #1f2328;
+      --muted: #5c6470;
+      --line: #e6e8eb;
+      --link: #1a66c9;
+      --link-hover: #0f4fa3;
+      --bg: #ffffff;
+      --sidebar-bg: #fafbfc;
+      --maxw: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { color: var(--link-hover); text-decoration: underline; }
+    h1, h2, h3 {
+      font-family: "Noto Serif SC", Georgia, "Times New Roman", serif;
+      color: #111418;
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 2.2rem 0 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--line);
+    }
+    h3 { font-size: 1.05rem; margin: 1.4rem 0 0.6rem; }
+
+    /* ============ 页面骨架：两栏 ============ */
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 3rem;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 2.6rem;
+    }
+
+    /* ============ 左侧边栏 ============ */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.6rem 1.4rem;
+      align-self: start;
+      position: sticky;
+      top: 1.5rem;
+    }
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: #d9dee4;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a939e;
+      font-size: 2.2rem;
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .sidebar .name {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 0.3rem;
+    }
+    .sidebar .role {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 1.1rem;
+    }
+    .sidebar ul.contact {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.92rem;
+    }
+    .sidebar ul.contact li { margin: 0.5rem 0; }
+    .sidebar .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 1.2rem 0 0.4rem;
+    }
+    .sidebar .links { list-style: none; padding: 0; margin: 0; }
+    .sidebar .links li { margin: 0.45rem 0; }
+
+    /* ============ 主内容 ============ */
+    .main p { margin: 0.7rem 0; }
+    .main ul { margin: 0.6rem 0; padding-left: 1.3rem; }
+    .main li { margin: 0.35rem 0; }
+
+    /* 顶部一句话简介（桌面端边栏之外，主内容顶部） */
+    .intro { margin-top: 0.2rem; }
+    .intro .tagline { color: var(--muted); font-size: 1.02rem; }
+
+    /* ============ 论文列表 ============ */
+    .pubs { list-style: none; padding: 0; margin: 0.8rem 0; }
+    .pubs li {
+      margin: 1.15rem 0;
+      padding-left: 2.2rem;
+      position: relative;
+    }
+    .pubs li::before {
+      content: counter(pubcounter) ".";
+      counter-increment: pubcounter;
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pubs { counter-reset: pubcounter; }
+    .pub-title { font-weight: 600; }
+    .pub-meta { color: var(--muted); font-size: 0.94rem; }
+    .pub-meta em { color: #333; }
+    .pub-links { margin-top: 0.15rem; font-size: 0.9rem; }
+    .pub-links a { margin-right: 0.6rem; }
+    .pub-empty { color: var(--muted); font-size: 0.95rem; }
+
+    /* 链接小标签样式（仿照学术主页的 [arXiv] [DOI] [PDF]） */
+    .tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: var(--link);
+    }
+    .tag::before { content: "["; color: #9aa3ad; }
+    .tag::after { content: "]"; color: #9aa3ad; }
+
+    /* ============ 页脚 ============ */
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* ============ 响应式：窄屏单栏 ============ */
+    @media (max-width: 880px) {
+      .container { grid-template-columns: 1fr; gap: 1.6rem; padding: 1.4rem 1.1rem 2.5rem; }
+      .sidebar { position: static; }
+      .intro h1 { display: none; } /* 窄屏边栏已显示姓名，避免重复 */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ==================== 左侧边栏 ==================== -->
+    <aside class="sidebar">
+      <!-- 头像：把照片放到 assets/ 目录并取消下一行注释；没有照片时保留灰色占位 -->
+      <div class="avatar">
+        <!-- <img src="assets/avatar.jpg" alt="avatar" /> -->
+        👤
+      </div>
+
+      <p class="name">Meiqing Xu（徐美清）</p>
+      <p class="role">Postdoctoral Researcher<br />School of Mathematical Sciences,<br />Fudan University</p>
+
+      <div class="section-label">Contact</div>
+      <ul class="contact">
+        <li>Email: <a href="mailto:meiqing_xu@fudan.edu.cn">meiqing_xu@fudan.edu.cn</a></li>
+        <li>220 Handan Road,<br />Shanghai 200433, China</li>
+      </ul>
+
+      <div class="section-label">Links</div>
+      <ul class="links">
+        <!-- 后续可在此补充 Google Scholar / GitHub / ORCID / CV 等链接 -->
+        <li><a href="https://arxiv.org/search/math?query=Xu%2C+Meiqing&searchtype=author">arXiv</a></li>
+      </ul>
+    </aside>
+
+    <!-- ==================== 右侧主内容 ==================== -->
+    <main class="main">
+
+      <!-- ===== 顶部简介 ===== -->
+      <section class="intro">
+        <h1 style="font-size:1.7rem; margin:0 0 0.4rem;">Meiqing Xu</h1>
+        <p class="tagline">
+          Nonlinear elliptic equations and nonlocal partial differential equations,
+          with particular emphasis on symmetry, Liouville-type theorems, and the
+          classification of isolated singularities.
+        </p>
+      </section>
+
+      <!-- ===== About ===== -->
+      <section id="about">
+        <h2>About</h2>
+        <p>
+          I am a postdoctoral researcher at the School of Mathematical Sciences,
+          Fudan University, working with Professor Genggeng Huang.
+        </p>
+        <p>
+          I received my Ph.D. in Mathematics from Shanghai Jiao Tong University in
+          2026 under the supervision of Professor Congming Li. I also obtained my
+          bachelor's and master's degrees from Shanghai Jiao Tong University.
+        </p>
+        <p>
+          My research focuses on the qualitative properties of solutions to nonlinear
+          elliptic equations. I am particularly interested in equations involving the
+          fractional Laplacian, the <em>p</em>-Laplacian and the fractional <em>p</em>-Laplacian.
+        </p>
+      </section>
+
+      <!-- ===== Research Interests ===== -->
+      <section id="research">
+        <h2>Research Interests</h2>
+        <ul>
+          <li>Nonlinear elliptic equations</li>
+          <li>Nonlocal partial differential equations</li>
+          <li>Symmetry and Liouville-type theorems</li>
+          <li>Classification of isolated singularities</li>
+        </ul>
+      </section>
+
+      <!-- ===== Publications（论文清单后续在此补充）===== -->
+      <section id="publications">
+        <h2>Publications</h2>
+        <ol class="pubs">
+          <!-- 条目模板：复制整块即可新增一篇论文
+          <li>
+            <div class="pub-title">Paper title (with Co-author A, Co-author B).</div>
+            <div class="pub-meta"><em>Journal Name</em>, <strong>Vol.</strong> Year, no. X, pp. 000–000.</div>
+            <div class="pub-links">
+              <a class="tag" href="https://arxiv.org/abs/0000.00000">arXiv:0000.00000</a>
+              <a class="tag" href="https://doi.org/10.0000/000000">DOI</a>
+              <a class="tag" href="files/paper.pdf">PDF</a>
+            </div>
+          </li>
+          -->
+        </ol>
+        <p class="pub-empty">Publications will be listed here.</p>
+      </section>
+
+      <!-- ===== 页脚：更新时间 ===== -->
+      <footer>
+        Last update: December 2026. &nbsp;|&nbsp; Powered by plain HTML + GitHub Pages.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
