@@ -48,16 +48,13 @@ github-homepage/
 
 ## 四、部署到 GitHub Pages（免费）
 
-1. 注册/登录 GitHub，新建一个仓库：
-   - 仓库名必须为 **`你的用户名.github.io`**（例如 `meigingxu.github.io`）；
-   - 设为 Public；不要勾选 “Add a README file”。
-2. 把本文件夹内的全部文件（`index.html`、`files/`、`assets/` 等）上传到仓库根目录：
-   - 网页端：仓库页面 `Add file → Upload files`，拖入文件后 Commit；
-   - 或本地 `git init` 后 `git add . && git commit -m "homepage" && git push` 到该仓库。
-3. 仓库 **Settings → Pages**：Source 选择 `Deploy from a branch`，Branch 选 `main`（或 `master`）、目录 `/ (root)`，保存。
-4. 等待 1–2 分钟，访问 `https://你的用户名.github.io/` 即为主页；之后每次提交更新，站点自动重新部署。
+1. 当前仓库：`719564314/mqx.github.io`（Public）。
+   - 仓库名与用户名不一致，按 GitHub 规则属于**项目站点**，地址会带一层仓库名路径；若想要根地址 `https://719564314.github.io/`，可在 Settings → Repository name 把仓库改名为 `719564314.github.io`。
+2. 本地已通过 git 把全部文件（`index.html`、`README.md`、`files/`、`assets/` 等）推送到仓库根目录，分支为 `main`。
+3. 仓库 **Settings → Pages**：Source 选择 `Deploy from a branch`，Branch 选 `main`、目录 `/ (root)`，保存。
+4. 等待 1–2 分钟，访问项目站点地址 `https://719564314.github.io/mqx.github.io/` 即为主页；之后每次提交推送，站点自动重新部署。
 
-> 若仓库名不是 `用户名.github.io`（例如 `homepage`），则在 Settings → Pages 中仍可开启，访问地址为 `https://你的用户名.github.io/homepage/`。
+> 若后续把仓库改名为 `719564314.github.io`（与用户名一致的用户站点仓库），则地址变为根路径 `https://719564314.github.io/`。
 
 ## 五、如何新增一篇论文
 
